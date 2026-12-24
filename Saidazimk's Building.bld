@@ -1,0 +1,33 @@
+#New Build 5-Floor Building
+<Include NewBuild/Script.txt> #Lift Excelsior
+NB_ImportElevators()
+NB_DisableAllFixtures()
+
+#Enable Fixtures (1 = KONE KSS-670, 2 = KONE KSS-570, 28 = KONE KSS-570 Blue, 30 = KONE KSS-280)
+NB_EnableFixtures(30)
+
+#Rename floors 0-4 to display as 1-5 on buttons and indicators
+NB_Rename(0, 1)
+NB_Rename(1, 2)
+NB_Rename(2, 3)
+NB_Rename(3, 4)
+NB_Rename(4, 5)
+NB_FinishFixtures()
+
+NB_Setup()
+NB_SpawnPoint(0, -35)
+
+#Ground Floor (Floor 0, labeled 1) with Front Entrance Door
+<Floor 0>
+NB_Build(-20, -20, 20, 20)
+NB_Door(0, -20, 2, back)
+<EndFloor>
+
+#Upper Floors (Floors 1 to 4, labeled 2 to 5)
+<Floors 1 to 4>
+NB_Build(-20, -20, 20, 20)
+<EndFloors>
+
+#KONE KSS-280 Elevator serving Floors 0 to 4 (5 stops) + Stairs
+NB_Elevator(0, 4, 30, 2, 1, 0, 6.25, 5, 3, 1, 1, %NB_walltex%, true, 1, 1)
+NB_Stairs(5, 15, left, 0, 4, 1, false, false, false)
